@@ -1,0 +1,956 @@
+
+/* =========================
+   GLOBAL
+========================= */
+
+#root {
+  width: 100%;
+  overflow: hidden;
+}
+
+.section {
+  padding: 100px 8%;
+}
+
+.section-heading {
+  max-width: 650px;
+  margin: 0 auto 55px;
+  text-align: center;
+}
+
+.section-label {
+  color: var(--orange);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+
+.section-heading h2 {
+  color: var(--green);
+  font-family: "Montserrat", sans-serif;
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 800;
+  margin-bottom: 18px;
+}
+
+.section-heading > p:last-child {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  width: 100%;
+  padding: 0 35px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: transparent;
+}
+
+/* BRAND DAN LOGO */
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: white;
+  text-decoration: none;
+  font-family: "Montserrat", sans-serif;
+  flex-shrink: 0;
+}
+
+.navbar-brand img {
+  display: block;
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  flex-shrink: 0;
+  transform: translateY(10px);
+}
+
+.navbar-brand .brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+  transform: translateY(10px);
+}
+
+.navbar-brand .brand-text strong {
+  color: white;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.navbar-brand .brand-text span {
+  display: block;
+  color: var(--orange);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 5px;
+  margin-top: 5px;
+}
+
+/* NAVIGATION LINKS */
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+}
+
+.nav-links a {
+  position: relative;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -7px;
+  width: 0;
+  height: 2px;
+  background: var(--orange);
+  transition: width 0.3s;
+}
+
+.nav-links a:hover {
+  color: var(--orange);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.menu-toggle {
+  display: none;
+  color: white;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+  position: relative;
+  min-height: 720px;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 150px 35px 80px;
+  color: white;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(10, 30, 19, 0.85),
+      rgba(10, 30, 19, 0.2)
+    ),
+    url("/images/hero.jpg") center/cover no-repeat;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    0deg,
+    rgba(10, 30, 19, 0.4),
+    transparent 55%
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 750px;
+  animation: fadeUp 1s ease both;
+}
+
+.hero-label {
+  color: var(--orange);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-family: "Montserrat", sans-serif;
+  font-size: clamp(45px, 7vw, 85px);
+  font-weight: 800;
+  line-height: 1.08;
+  margin-bottom: 25px;
+}
+
+.hero-description {
+  max-width: 550px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 35px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 15px 28px;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: 0.3s;
+}
+
+.btn-primary {
+  color: white;
+  background: var(--orange);
+}
+
+.btn-primary:hover {
+  background: #ce7023;
+  transform: translateY(-4px);
+}
+
+.btn-outline {
+  color: white;
+  border: 1px solid white;
+}
+
+.btn-outline:hover {
+  color: var(--green);
+  background: white;
+}
+
+.hero-bottom {
+  position: absolute;
+  right: 8%;
+  bottom: 35px;
+  color: white;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+/* =========================
+   ABOUT
+========================= */
+
+.about {
+  background: var(--cream);
+}
+
+.about-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.about-card {
+  padding: 35px 30px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.04);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.about-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.09);
+}
+
+.about-icon {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  margin-bottom: 25px;
+  color: var(--orange);
+  background: #fff2e5;
+  border-radius: 12px;
+}
+
+.about-card h3 {
+  color: var(--green);
+  font-family: "Montserrat", sans-serif;
+  font-size: 19px;
+  margin-bottom: 15px;
+}
+
+.about-card p,
+.about-card li {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.about-card ul {
+  padding-left: 18px;
+}
+
+/* =========================
+   GALLERY
+========================= */
+
+.gallery {
+  background: white;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 250px;
+  gap: 18px;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--green);
+}
+
+.gallery-item:first-child {
+  grid-row: span 2;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.08);
+}
+
+.gallery-caption {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 25px 20px;
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  background: linear-gradient(
+    transparent,
+    rgba(0, 0, 0, 0.75)
+  );
+}
+
+.gallery-number {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* =========================
+   CONTACT
+========================= */
+
+.contact {
+  color: white;
+  text-align: center;
+  background:
+    linear-gradient(
+      rgba(20, 55, 35, 0.92),
+      rgba(20, 55, 35, 0.92)
+    ),
+    url("/images/hero.jpg") center/cover no-repeat;
+}
+
+.contact-content {
+  max-width: 700px;
+  margin: auto;
+}
+
+.contact h2 {
+  font-family: "Montserrat", sans-serif;
+  font-size: clamp(28px, 5vw, 45px);
+  line-height: 1.3;
+  margin-bottom: 20px;
+}
+
+.contact-content > p:not(.section-label) {
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.8;
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 35px;
+}
+
+.contact-links a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 20px;
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50px;
+  transition: 0.3s;
+}
+
+.contact-links a:hover {
+  color: var(--green);
+  background: white;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 30px 8%;
+  color: white;
+  background: #122b1c;
+}
+
+.footer-brand {
+  font-family: "Montserrat", sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.footer p {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 12px;
+  text-align: center;
+}
+
+.back-to-top {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: white;
+  background: var(--orange);
+  border-radius: 50%;
+}
+
+
+/* =========================
+   TOMBOL PENDAFTARAN CONTACT
+========================= */
+
+.contact-register {
+  margin-top: 38px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.contact-register p {
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.register-button {
+  display: inline-block;
+  padding: 15px 38px;
+  background: #e98b35;
+  color: white;
+  border-radius: 50px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  transition: 0.3s ease;
+}
+
+.register-button:hover {
+  background: white;
+  color: #173f2b;
+  transform: translateY(-4px);
+}
+
+/* =========================
+   FORMULIR PENDAFTARAN
+========================= */
+
+.registration {
+  min-height: 100vh;
+  padding: 60px 20px;
+  background:
+    linear-gradient(rgba(225, 240, 238, 0.55),
+                    rgba(15, 45, 30, 0.45)),
+    url("/images/hero.jpg") center/cover fixed no-repeat;
+}
+
+.registration-container {
+  max-width: 850px;
+  margin: auto;
+  padding: 35px;
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(8px);
+  border-radius: 18px;
+}
+
+.registration-container h1 {
+  text-align: center;
+  color: #405e39;
+  font-size: clamp(23px, 4vw, 34px);
+  font-weight: 800;
+  margin-bottom: 25px;
+}
+
+.registration-logo {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.registration-logo img {
+  width: 125px;
+  height: 125px;
+  object-fit: contain;
+  background: white;
+  border-radius: 50%;
+  padding: 8px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px 15px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+  max-width: 75%;
+  width: 100%;
+  margin: auto;
+}
+
+.form-group > label {
+  color: #405e39;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-height: 72px;
+  padding: 0 20px;
+  border: 2px solid #405e39;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.input-wrapper svg {
+  flex-shrink: 0;
+  color: #405e39;
+  width: 24px;
+}
+
+.input-wrapper input,
+.input-wrapper select {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #405e39;
+  font-size: 16px;
+  font-family: inherit;
+}
+
+.input-wrapper input::placeholder {
+  color: #405e39;
+  opacity: 0.8;
+}
+
+.input-wrapper select {
+  cursor: pointer;
+}
+
+.input-wrapper select option {
+  background: white;
+  color: #405e39;
+}
+
+.form-section {
+  margin-top: 30px;
+}
+
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 10px 15px;
+}
+
+.radio-group label {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: #405e39;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.radio-group input {
+  width: 21px;
+  height: 21px;
+  accent-color: #405e39;
+  cursor: pointer;
+}
+
+
+.upload-section {
+  margin-top: 25px;
+}
+
+.upload-box {
+  min-height: 160px;
+  padding: 25px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  background: #405e39;
+  border-radius: 12px;
+  color: white;
+  text-align: center;
+}
+
+.upload-box svg {
+  color: white;
+}
+
+.upload-box span {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.upload-button {
+  display: inline-block;
+  padding: 12px 25px;
+  background: white;
+  color: #405e39;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.upload-button:hover {
+  background: #e8eee5;
+  transform: translateY(-2px);
+}
+
+.file-name {
+  max-width: 100%;
+  margin: 0;
+  color: #e5eee2;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+  
+
+.health-input {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-bottom: 2px solid #405e39;
+  outline: none;
+  background: transparent;
+  color: #405e39;
+  font-size: 16px;
+}
+
+.submit-registration {
+  display: block;
+  margin: 45px auto 10px;
+  padding: 16px 55px;
+  border: none;
+  border-radius: 12px;
+  background: #405e39;
+  color: white;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.submit-registration:hover {
+  background: #e98b35;
+  transform: translateY(-3px);
+}
+
+
+/* BACKGROUND KHUSUS FORMULIR */
+
+.registration {
+  min-height: 100vh;
+  padding: 40px 20px;
+  background:
+    linear-gradient(
+      rgba(220, 240, 245, 0.35),
+      rgba(20, 45, 30, 0.35)
+    ),
+    url("/images/form-background.jpg") center/cover no-repeat;
+ 
+}
+
+/* TOMBOL KEMBALI */
+
+.registration-back {
+  display: block;
+  margin-bottom: 25px;
+  padding: 10px 18px;
+  border: 1px solid #405e39;
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.7);
+  color: #405e39;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* TOMBOL DAFTAR DI CONTACT */
+
+.register-button {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+
+/* =========================
+   RESPONSIVE FORMULIR
+========================= */
+
+@media (max-width: 600px) {
+  .registration {
+    padding: 35px 12px;
+    background-attachment: scroll;
+  }
+
+  .registration-container {
+    padding: 22px 16px;
+  }
+
+  .registration-logo img {
+    width: 100px;
+    height: 100px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .full-width {
+    max-width: 100%;
+  }
+
+  .input-wrapper {
+    min-height: 62px;
+  }
+
+  .form-group > label {
+    font-size: 15px;
+  }
+
+  .radio-group label {
+    font-size: 15px;
+  }
+
+  .submit-registration {
+    width: 100%;
+  }
+}
+
+
+/* =========================
+   ANIMATION
+========================= */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   RESPONSIVE TABLET
+========================= */
+
+@media (max-width: 900px) {
+  .about-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gallery-item:first-child {
+    grid-row: auto;
+  }
+}
+
+/* =========================
+   RESPONSIVE MOBILE
+========================= */
+
+@media (max-width: 650px) {
+  .section {
+    padding: 75px 6%;
+  }
+
+  .navbar {
+    padding: 20px 6%;
+  }
+
+  .navbar-brand {
+    gap: 9px;
+  }
+
+  .navbar-brand img {
+    width: 45px;
+    height: 45px;
+  }
+
+  .navbar-brand .brand-text strong {
+    font-size: 20px;
+  }
+
+  .navbar-brand .brand-text span {
+    font-size: 8px;
+    letter-spacing: 4px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 75px;
+    left: 6%;
+    right: 6%;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 12px 20px;
+    background: var(--green-dark);
+    border-radius: 12px;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-links a {
+    padding: 15px 0;
+  }
+
+  .hero {
+    min-height: 650px;
+    height: 90vh;
+    padding: 120px 20px 70px;
+  }
+
+  .hero h1 {
+    font-size: 48px;
+  }
+
+  .hero-description {
+    font-size: 14px;
+  }
+
+  .hero-bottom {
+    right: 6%;
+    font-size: 9px;
+  }
+
+  .about-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 250px;
+  }
+
+  .footer {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Mengatur posisi foto galeri 04 dan 05 */
+.gallery-item:nth-child(4) img {
+  object-position: center 70%;
+}
+
+.gallery-item:nth-child(5) img {
+  object-position: center 70%;
+}
