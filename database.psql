@@ -1,0 +1,78 @@
+
+
+CREATE TABLE pendaftaran (
+    id SERIAL PRIMARY KEY,
+    nama VARCHAR(100) NOT NULL,
+    umur INT NOT NULL,
+    jenis_kelamin VARCHAR(20) NOT NULL,
+    no_telepon VARCHAR(20) NOT NULL,
+    status VARCHAR(30) NOT NULL,
+    pengalaman_mendaki VARCHAR(20) NOT NULL,
+    foto_kegiatan VARCHAR(255),
+    riwayat_penyakit VARCHAR(30) NOT NULL,
+    keterangan_penyakit TEXT,
+    status_seleksi VARCHAR(30) DEFAULT 'menunggu',
+    tanggal_daftar TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+
+CREATE TABLE admin (
+    id SERIAL PRIMARY KEY,
+    nama_admin VARCHAR(100) NOT NULL,
+    username VARCHAR(50) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    role VARCHAR(50) NOT NULL
+        CHECK (role IN ('admin_utama', 'admin')),
+    tanggal_dibuat TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE kegiatan (
+    id SERIAL PRIMARY KEY,
+    nama_kegiatan VARCHAR(150) NOT NULL,
+    deskripsi TEXT,
+    tanggal_kegiatan DATE NOT NULL,
+    lokasi VARCHAR(150) NOT NULL,
+    foto_kegiatan VARCHAR(255),
+    status VARCHAR(20) DEFAULT 'akan_datang'
+        CHECK (
+            status IN (
+                'akan_datang',
+                'dibatalkan',
+                'berlangsung',
+                'selesai'
+            )
+        ),
+    alasan_pembatalan TEXT,
+    tanggal_dibuat TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE pengumuman (
+    id SERIAL PRIMARY KEY,
+    judul VARCHAR(150) NOT NULL,
+    isi_pengumuman TEXT NOT NULL,
+    kategori VARCHAR(30) NOT NULL
+        CHECK (
+            kategori IN (
+                'pendaftaran',
+                'seleksi',
+                'kegiatan',
+                'informasi'
+            )
+        ),
+    status VARCHAR(20) DEFAULT 'draft'
+        CHECK (
+            status IN (
+                'draft',
+                'diterbitkan',
+                'diarsipkan'
+            )
+        ),
+    tanggal_terbit TIMESTAMP,
+    tanggal_dibuat TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE galeri (
+    id SERIAL PRIMARY KEY,
+    nama_file VARCHAR(255) NOT NULL,
+    tanggal_upload TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

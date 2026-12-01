@@ -9,12 +9,19 @@ import Registration from "./components/Registration.jsx";
 
 import AdminLogin from "./components/AdminLogin.jsx";
 import AdminDashboard from "./components/AdminDashboard.jsx";
+import Pengumuman from "./components/Pengumuman.jsx";
 
 function App() {
   const [showRegistration, setShowRegistration] = useState(false);
   const [adminLoggedIn, setAdminLoggedIn] = useState(false);
 
-  const isAdminPage = window.location.pathname.startsWith("/admin");
+  const currentPath = window.location.pathname;
+
+  if (currentPath === "/pengumuman") {
+    return <Pengumuman />;
+  }
+
+  const isAdminPage = currentPath.startsWith("/admin");
 
   if (isAdminPage) {
     if (!adminLoggedIn) {

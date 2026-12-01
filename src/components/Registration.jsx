@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import {
   UserCircle,
@@ -7,6 +8,9 @@ import {
   ImagePlus,
   Activity,
 } from "lucide-react";
+import Swal from "sweetalert2";
+
+const API_URL = "http://localhost:5000";
 
 export default function Registration({ onBack }) {
   const [experience, setExperience] = useState("");
@@ -14,11 +18,87 @@ export default function Registration({ onBack }) {
   const [gender, setGender] = useState("");
   const [status, setStatus] = useState("");
   const [selectedPhoto, setSelectedPhoto] = useState(null);
+  const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    alert("Formulir berhasil diisi! Penyimpanan data akan dihubungkan nanti.");
+    setLoading(true);
+
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+
+    formData.set("jenis_kelamin", gender);
+    formData.set("status", status);
+    formData.set("pengalaman_mendaki", experience);
+    formData.set("riwayat_penyakit", health);
+
+    formData.set(
+      "keterangan_penyakit",
+      health === "Ada"
+        ? formData.get("keterangan_penyakit") || ""
+        : ""
+    );
+
+    try {
+      const response = await fetch(`${API_URL}/pendaftaran`, {
+        method: "POST",
+        body: formData,
+      });
+
+      const responseText = await response.text();
+
+      let result;
+
+      try {
+        result = JSON.parse(responseText);
+      } catch {
+        throw new Error(
+          "Server tidak memberikan respons JSON. Periksa backend."
+        );
+      }
+
+      if (!response.ok) {
+        throw new Error(
+          result.message || "Pendaftaran gagal dikirim."
+        );
+      }
+
+      form.reset();
+
+      setExperience("");
+      setHealth("");
+      setGender("");
+      setStatus("");
+      setSelectedPhoto(null);
+
+      await Swal.fire({
+        icon: "success",
+        title: "Pendaftaran Berhasil!",
+        text: "Terima kasih telah mendaftar sebagai calon anggota WACANA Adventure.",
+        confirmButtonText: "Oke, Mengerti",
+        confirmButtonColor: "#315b3b",
+        background: "#f5f3e9",
+        color: "#243b2b",
+        allowOutsideClick: false,
+      });
+
+    } catch (error) {
+      console.error("Gagal mengirim pendaftaran:", error);
+
+      await Swal.fire({
+        icon: "error",
+        title: "Pendaftaran Gagal!",
+        text: error.message,
+        confirmButtonText: "Coba Lagi",
+        confirmButtonColor: "#315b3b",
+        background: "#f5f3e9",
+        color: "#243b2b",
+      });
+
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -46,12 +126,7 @@ export default function Registration({ onBack }) {
               <label>Nama Lengkap</label>
               <div className="input-wrapper">
                 <UserCircle />
-                <input
-                  type="text"
-                  name="nama"
-                  placeholder="Masukkan nama lengkap"
-                  required
-                />
+                <input type="text" name="nama" required />
               </div>
             </div>
 
@@ -62,7 +137,6 @@ export default function Registration({ onBack }) {
                 <input
                   type="number"
                   name="umur"
-                  placeholder="Masukkan umur"
                   min="1"
                   required
                 />
@@ -78,7 +152,7 @@ export default function Registration({ onBack }) {
                   onChange={(e) => setGender(e.target.value)}
                   required
                 >
-                  <option value="" disabled>Pilih jenis kelamin</option>
+                  <option value="">Pilih jenis kelamin</option>
                   <option value="Laki-laki">Laki-laki</option>
                   <option value="Perempuan">Perempuan</option>
                 </select>
@@ -89,12 +163,7 @@ export default function Registration({ onBack }) {
               <label>Nomor Telepon</label>
               <div className="input-wrapper">
                 <Phone />
-                <input
-                  type="tel"
-                  name="telepon"
-                  placeholder="Masukkan nomor telepon"
-                  required
-                />
+                <input type="tel" name="no_telepon" required />
               </div>
             </div>
 
@@ -107,7 +176,7 @@ export default function Registration({ onBack }) {
                   onChange={(e) => setStatus(e.target.value)}
                   required
                 >
-                  <option value="" disabled>Pilih status</option>
+                  <option value="">Pilih status</option>
                   <option value="Mahasiswa">Mahasiswa</option>
                   <option value="Pelajar">Pelajar</option>
                   <option value="Bekerja">Bekerja</option>
@@ -154,62 +223,32 @@ export default function Registration({ onBack }) {
             </div>
           </div>
 
-          {experience === "Pernah" && (
-            <div className="form-group upload-section">
-              <label>Jika pernah, lampirkan foto pendakianmu</label>
-
-              <div className="upload-box">
-                <ImagePlus size={38} />
-
-                <span>Unggah Foto Pendakian</span>
-
-                <label htmlFor="climbing-photo" className="upload-button">
-                  Pilih Foto Pendakian
-                </label>
-
-                <input
-                  type="file"
-                  id="climbing-photo"
-                  name="fotoPendakian"
-                  accept="image/*"
-                  hidden
-                  required
-                  onChange={(e) =>
-                    setSelectedPhoto(e.target.files[0] || null)
-                  }
-                />
-
-                <p className="file-name">
-                  {selectedPhoto
-                    ? selectedPhoto.name
-                    : "Belum ada foto yang dipilih"}
-                </p>
-              </div>
-            </div>
-          )}
-
-          {experience === "Belum Pernah" && (
+          {experience && (
             <div className="form-group upload-section">
               <label>
-                Jika belum pernah mendaki, apakah memiliki pengalaman
-                camping atau kegiatan alam lainnya? Jika ada, lampirkan foto.
+                {experience === "Pernah"
+                  ? "Lampirkan foto pendakian"
+                  : "Lampirkan foto kegiatan alam (opsional)"}
               </label>
 
               <div className="upload-box">
                 <ImagePlus size={38} />
+                <span>Unggah Foto Kegiatan</span>
 
-                <span>Unggah Foto Kegiatan Alam</span>
-
-                <label htmlFor="activity-photo" className="upload-button">
-                  Pilih Foto Kegiatan
+                <label
+                  htmlFor="activity-photo"
+                  className="upload-button"
+                >
+                  Pilih Foto
                 </label>
 
                 <input
                   type="file"
                   id="activity-photo"
-                  name="fotoKegiatan"
+                  name="foto_kegiatan"
                   accept="image/*"
                   hidden
+                  required={experience === "Pernah"}
                   onChange={(e) =>
                     setSelectedPhoto(e.target.files[0] || null)
                   }
@@ -256,19 +295,21 @@ export default function Registration({ onBack }) {
           {health === "Ada" && (
             <div className="form-group form-section">
               <label>Jika ada, sebutkan:</label>
-
               <input
                 className="health-input"
                 type="text"
-                name="keteranganPenyakit"
-                placeholder="Tuliskan keterangan riwayat penyakit"
+                name="keterangan_penyakit"
                 required
               />
             </div>
           )}
 
-          <button type="submit" className="submit-registration">
-            KIRIM PENDAFTARAN
+          <button
+            type="submit"
+            className="submit-registration"
+            disabled={loading}
+          >
+            {loading ? "MENGIRIM..." : "KIRIM PENDAFTARAN"}
           </button>
 
         </form>

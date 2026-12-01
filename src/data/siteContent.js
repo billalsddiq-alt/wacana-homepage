@@ -3,13 +3,13 @@ export const siteContent = {
   brand: "WACANA",
   tagline: "Wadah Pecinta Alam",
 
-  navigation: [
-    { label: "Home", href: "#home" },
-    { label: "About", href: "#about" },
-    { label: "Gallery", href: "#gallery" },
-    { label: "Contact", href: "#contact" },
-  ],
-
+ navigation: [
+  { label: "Home", href: "#home" },
+  { label: "About", href: "#about" },
+  { label: "Gallery", href: "#gallery" },
+  { label: "Pengumuman", href: "/pengumuman" },
+  { label: "Contact", href: "#contact" },
+],
   hero: {
     title: "EXPLORE THE NATURE",
     subtitle:
