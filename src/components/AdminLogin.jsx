@@ -1,22 +1,81 @@
 
 import { useState } from "react";
 import { User, Lock, Eye, EyeOff } from "lucide-react";
+import Swal from "sweetalert2";
 import "./AdminLogin.css";
+
+const API_URL = "http://localhost:5000";
 
 export default function AdminLogin({ onLogin }) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (!username || !password) {
-      alert("Username dan password harus diisi!");
+    if (!username.trim() || !password) {
+      Swal.fire({
+        icon: "warning",
+        title: "Data Belum Lengkap!",
+        text: "Username dan password harus diisi.",
+        confirmButtonText: "Mengerti",
+        confirmButtonColor: "#1b3827",
+      });
       return;
     }
 
-    onLogin();
+    try {
+      setLoading(true);
+
+      const response = await fetch(`${API_URL}/auth/login`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        credentials: "include",
+        body: JSON.stringify({
+          username: username.trim(),
+          password,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        Swal.fire({
+          icon: "error",
+          title: "Login Gagal!",
+          text: data.message || "Username atau password salah.",
+          confirmButtonText: "Coba Lagi",
+          confirmButtonColor: "#1b3827",
+        });
+        return;
+      }
+
+      await Swal.fire({
+        icon: "success",
+        title: "Login Berhasil!",
+        text: "Selamat datang di Dashboard WACANA Adventure.",
+        timer: 1500,
+        showConfirmButton: false,
+      });
+
+      onLogin(data.admin);
+    } catch (error) {
+      console.error("Gagal login:", error);
+
+      Swal.fire({
+        icon: "error",
+        title: "Koneksi Gagal!",
+        text: "Tidak dapat terhubung ke server. Pastikan backend berjalan.",
+        confirmButtonText: "Mengerti",
+        confirmButtonColor: "#1b3827",
+      });
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -45,6 +104,7 @@ export default function AdminLogin({ onLogin }) {
                 placeholder="Masukkan username"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
+                autoComplete="username"
               />
             </div>
           </div>
@@ -58,6 +118,7 @@ export default function AdminLogin({ onLogin }) {
                 placeholder="Masukkan password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
+                autoComplete="current-password"
               />
 
               <button
@@ -70,8 +131,12 @@ export default function AdminLogin({ onLogin }) {
             </div>
           </div>
 
-          <button type="submit" className="admin-login-button">
-            Login
+          <button
+            type="submit"
+            className="admin-login-button"
+            disabled={loading}
+          >
+            {loading ? "Memproses..." : "Login"}
           </button>
         </form>
 

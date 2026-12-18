@@ -1,4 +1,8 @@
 
+/* =================================
+   HALAMAN PENGUMUMAN
+================================= */
+
 .pengumuman-page {
   min-height: 100vh;
   background: #f5f3e9;
@@ -29,6 +33,10 @@
   color: #d47b32;
 }
 
+/* =================================
+   HEADING PENGUMUMAN
+================================= */
+
 .pengumuman-heading {
   text-align: center;
   margin-bottom: 45px;
@@ -47,6 +55,10 @@
   color: #687568;
   line-height: 1.7;
 }
+
+/* =================================
+   DAFTAR PENGUMUMAN
+================================= */
 
 .pengumuman-list {
   display: grid;
@@ -130,89 +142,139 @@
 }
 
 /* =================================
-   FORM CEK HASIL SELEKSI
+   POP-UP CEK HASIL SELEKSI
 ================================= */
 
 .cek-seleksi-wrapper {
-  margin-top: 45px;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
   display: flex;
+  align-items: center;
   justify-content: center;
+  padding: 25px;
+  background: rgba(20, 30, 22, 0.58);
+  backdrop-filter: blur(5px);
+  overflow-y: auto;
+  animation: modalFadeIn 0.25s ease;
 }
 
 .cek-seleksi-card {
+  position: relative;
   width: 100%;
-  max-width: 550px;
+  max-width: 825px;
+  max-height: 92vh;
+  overflow-y: auto;
   background: white;
-  padding: 32px;
-  border-radius: 16px;
-  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.07);
-  border-top: 5px solid #315b3b;
+  padding: 45px 48px 48px;
+  border-radius: 24px;
+  border-top: 7px solid #315b3b;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.18);
+  animation: modalSlideIn 0.3s ease;
+  box-sizing: border-box;
+  scrollbar-width: none;
+-ms-overflow-style: none;
 }
 
-.cek-seleksi-heading {
-  text-align: center;
-  margin: 10px 0 30px;
+.cek-seleksi-card::-webkit-scrollbar {
+  display: none;
 }
 
-.cek-seleksi-heading svg {
+/* Tombol kembali */
+
+.cek-seleksi-card > .pengumuman-back {
+  margin: 0 0 55px;
+  font-size: 20px;
+  color: #315b3b;
+}
+
+.cek-seleksi-card > .pengumuman-back:hover {
   color: #d47b32;
 }
 
+/* Heading pop-up */
+
+.cek-seleksi-heading {
+  text-align: center;
+  margin: 0 0 48px;
+}
+
+.cek-seleksi-heading svg {
+  width: 44px;
+  height: 44px;
+  color: #d47b32;
+  stroke-width: 2;
+}
+
 .cek-seleksi-heading h2 {
-  margin: 12px 0;
-  font-size: 25px;
+  margin: 25px 0 20px;
+  font-size: 36px;
   color: #243b2b;
 }
 
 .cek-seleksi-heading p {
   color: #687568;
-  font-size: 14px;
-  line-height: 1.7;
+  font-size: 20px;
+  line-height: 1.8;
+  margin: 0;
 }
+
+/* Input form */
 
 .cek-seleksi-field {
   display: flex;
   flex-direction: column;
-  gap: 9px;
-  margin-bottom: 20px;
+  gap: 13px;
+  margin-bottom: 30px;
 }
 
 .cek-seleksi-field label {
-  font-size: 14px;
+  font-size: 20px;
   font-weight: 600;
   color: #315b3b;
 }
 
 .cek-seleksi-field input {
   width: 100%;
-  padding: 13px 15px;
+  padding: 19px 22px;
   border: 1px solid #d8dfd5;
-  border-radius: 8px;
+  border-radius: 13px;
   outline: none;
-  font-size: 14px;
+  font-size: 20px;
   color: #243b2b;
-  background: #fff;
+  background: white;
   box-sizing: border-box;
   transition: 0.2s ease;
 }
 
 .cek-seleksi-field input:focus {
   border-color: #315b3b;
-  box-shadow: 0 0 0 3px rgba(49, 91, 59, 0.1);
+  box-shadow: 0 0 0 4px rgba(49, 91, 59, 0.1);
 }
 
 .cek-seleksi-field input::placeholder {
   color: #a0aaa0;
 }
 
+/* Tombol periksa */
+
+.cek-seleksi-card .btn-cek-seleksi {
+  margin-top: 30px;
+  padding: 20px;
+  border-radius: 13px;
+  font-size: 19px;
+}
+
+/* Pesan error */
+
 .cek-seleksi-error {
   background: #fff0ef;
   color: #b83232;
-  padding: 12px 14px;
-  border-radius: 8px;
-  font-size: 13px;
+  padding: 14px 17px;
+  border-radius: 10px;
+  font-size: 15px;
   line-height: 1.6;
-  margin-bottom: 15px;
+  margin-bottom: 18px;
 }
 
 /* =================================
@@ -262,10 +324,9 @@
   color: #a56b13;
 }
 
-
-/* ============================= */
-/* INFORMASI KEGIATAN UKM */
-/* ============================= */
+/* =================================
+   INFORMASI KEGIATAN UKM
+================================= */
 
 .kegiatan-pengumuman-section {
   margin: 45px 0;
@@ -298,7 +359,7 @@
 }
 
 .kegiatan-pengumuman-card {
-  background: #fff;
+  background: white;
   border-radius: 14px;
   overflow: hidden;
   border: 1px solid #e3e9e2;
@@ -396,6 +457,10 @@
   line-height: 1.6;
 }
 
+/* =================================
+   HEADING PENGUMUMAN TERBARU
+================================= */
+
 .pengumuman-list-section {
   margin-top: 50px;
 }
@@ -408,19 +473,9 @@
   margin-bottom: 22px;
 }
 
-/* RESPONSIVE */
-
-@media (max-width: 768px) {
-  .kegiatan-pengumuman-list {
-    grid-template-columns: 1fr;
-  }
-
-  .kegiatan-pengumuman-heading h2,
-  .pengumuman-subheading h2 {
-    font-size: 21px;
-  }
-}
-
+/* =================================
+   ANIMASI
+================================= */
 
 @keyframes hasilMuncul {
   from {
@@ -434,8 +489,62 @@
   }
 }
 
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 /* =================================
-   RESPONSIVE
+   RESPONSIVE TABLET
+================================= */
+
+@media (max-width: 768px) {
+  .kegiatan-pengumuman-list {
+    grid-template-columns: 1fr;
+  }
+
+  .kegiatan-pengumuman-heading h2,
+  .pengumuman-subheading h2 {
+    font-size: 21px;
+  }
+
+  .kegiatan-pengumuman-image {
+    height: 240px;
+  }
+
+  .cek-seleksi-card {
+    max-width: 650px;
+    padding: 35px 30px;
+  }
+
+  .cek-seleksi-heading h2 {
+    font-size: 30px;
+  }
+
+  .cek-seleksi-heading p {
+    font-size: 17px;
+  }
+}
+
+/* =================================
+   RESPONSIVE HP
 ================================= */
 
 @media (max-width: 600px) {
@@ -451,11 +560,55 @@
     padding: 22px;
   }
 
+  .cek-seleksi-wrapper {
+    padding: 12px;
+  }
+
   .cek-seleksi-card {
-    padding: 23px 18px;
+    padding: 28px 20px;
+    border-radius: 18px;
+    max-height: 94vh;
+  }
+
+  .cek-seleksi-card > .pengumuman-back {
+    margin-bottom: 35px;
+    font-size: 15px;
+  }
+
+  .cek-seleksi-heading {
+    margin-bottom: 30px;
+  }
+
+  .cek-seleksi-heading svg {
+    width: 36px;
+    height: 36px;
   }
 
   .cek-seleksi-heading h2 {
-    font-size: 22px;
+    font-size: 25px;
+    margin: 18px 0 12px;
+  }
+
+  .cek-seleksi-heading p {
+    font-size: 15px;
+  }
+
+  .cek-seleksi-field {
+    gap: 9px;
+    margin-bottom: 22px;
+  }
+
+  .cek-seleksi-field label {
+    font-size: 16px;
+  }
+
+  .cek-seleksi-field input {
+    padding: 15px;
+    font-size: 16px;
+  }
+
+  .cek-seleksi-card .btn-cek-seleksi {
+    padding: 16px;
+    font-size: 16px;
   }
 }

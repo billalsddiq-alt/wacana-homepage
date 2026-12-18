@@ -3,13 +3,14 @@ export const siteContent = {
   brand: "WACANA",
   tagline: "Wadah Pecinta Alam",
 
- navigation: [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Gallery", href: "#gallery" },
-  { label: "Pengumuman", href: "/pengumuman" },
-  { label: "Contact", href: "#contact" },
-],
+  navigation: [
+    { label: "Home", href: "#home" },
+    { label: "About", href: "#about" },
+    { label: "Gallery", href: "#gallery" },
+    { label: "Pengumuman", href: "/pengumuman" },
+    { label: "Contact", href: "#contact" },
+  ],
+
   hero: {
     title: "EXPLORE THE NATURE",
     subtitle:
@@ -24,7 +25,7 @@ export const siteContent = {
     description:
       "WACANA merupakan wadah bagi para pecinta alam untuk belajar, menjelajah, dan menjaga kelestarian alam.",
     history:
-      "perjalanan kita dimulai dari manusia manusia yang punya ketertarikan yang sama terhadap alam,  kawah ratu merupakan perjalanan pertama kami ,lalu tanah garut puncak tercipta nya wacana (wadah pencinta alam nusantara).",
+      "perjalanan kita dimulai dari manusia manusia yang punya ketertarikan yang sama terhadap alam, kawah ratu merupakan perjalanan pertama kami, lalu tanah garut puncak tercipta nya wacana (wadah pencinta alam nusantara).",
     vision:
       "Menjadi petualang sejati yang peduli pada alam, bertindak nyata tanpa banyak alasan.",
     mission: [
@@ -50,6 +51,6 @@ export const siteContent = {
   contact: {
     instagram: "https://instagram.com/",
     tiktok: "https://tiktok.com/",
-    email: "mailto:example@email.com",
+    email: "mailto:wacanadvanture25@gmail.com",
   },
 };

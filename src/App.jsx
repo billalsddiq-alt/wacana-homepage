@@ -1,5 +1,6 @@
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+
 import Navbar from "./components/Navbar.jsx";
 import Hero from "./components/Hero.jsx";
 import About from "./components/About.jsx";
@@ -11,30 +12,67 @@ import AdminLogin from "./components/AdminLogin.jsx";
 import AdminDashboard from "./components/AdminDashboard.jsx";
 import Pengumuman from "./components/Pengumuman.jsx";
 
+const API_URL = "http://localhost:5000";
+
 function App() {
   const [showRegistration, setShowRegistration] = useState(false);
-  const [adminLoggedIn, setAdminLoggedIn] = useState(false);
+  const [admin, setAdmin] = useState(null);
+  const [authLoading, setAuthLoading] = useState(true);
 
   const currentPath = window.location.pathname;
+  const isAdminPage = currentPath.startsWith("/admin");
+
+  useEffect(() => {
+    const checkAdminSession = async () => {
+      if (!isAdminPage) {
+        setAuthLoading(false);
+        return;
+      }
+
+      try {
+        const response = await fetch(`${API_URL}/auth/me`, {
+          method: "GET",
+          credentials: "include",
+        });
+
+        if (response.ok) {
+          const data = await response.json();
+          setAdmin(data.admin);
+        } else {
+          setAdmin(null);
+        }
+      } catch (error) {
+        console.error("Gagal memeriksa sesi admin:", error);
+        setAdmin(null);
+      } finally {
+        setAuthLoading(false);
+      }
+    };
+
+    checkAdminSession();
+  }, [isAdminPage]);
 
   if (currentPath === "/pengumuman") {
     return <Pengumuman />;
   }
 
-  const isAdminPage = currentPath.startsWith("/admin");
-
   if (isAdminPage) {
-    if (!adminLoggedIn) {
+    if (authLoading) {
+      return <div>Memeriksa sesi login...</div>;
+    }
+
+    if (!admin) {
       return (
         <AdminLogin
-          onLogin={() => setAdminLoggedIn(true)}
+          onLogin={(adminData) => setAdmin(adminData)}
         />
       );
     }
 
     return (
       <AdminDashboard
-        onLogout={() => setAdminLoggedIn(false)}
+        admin={admin}
+        onLogout={() => setAdmin(null)}
       />
     );
   }

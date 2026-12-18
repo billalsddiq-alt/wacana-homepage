@@ -44,7 +44,7 @@ export default function Pengumuman() {
       .finally(() => setLoading(false));
   }, []);
 
-  // Mengambil data kegiatan dari database
+  // Mengambil data kegiatan
   useEffect(() => {
     fetch(`${API_URL}/kegiatan`)
       .then((response) => {
@@ -69,7 +69,7 @@ export default function Pengumuman() {
     });
   };
 
-  // Informasi status kegiatan
+  // Status kegiatan
   const getStatusKegiatan = (status) => {
     switch (status) {
       case "akan_datang":
@@ -104,6 +104,7 @@ export default function Pengumuman() {
     }
   };
 
+  // Cek hasil seleksi
   const handleCekStatus = async (e) => {
     e.preventDefault();
 
@@ -137,6 +138,7 @@ export default function Pengumuman() {
     }
   };
 
+  // Kembali ke halaman pengumuman
   const handleKembali = () => {
     setShowChecker(false);
     setNama("");
@@ -145,6 +147,7 @@ export default function Pengumuman() {
     setHasil(null);
   };
 
+  // Status hasil seleksi
   const getStatusInfo = (status) => {
     switch (status) {
       case "diterima":
@@ -220,16 +223,29 @@ export default function Pengumuman() {
               {kegiatan.map((item) => {
                 const statusInfo = getStatusKegiatan(item.status);
 
+                const fotoUrl = item.foto_kegiatan
+                  ? item.foto_kegiatan.startsWith("http")
+                    ? item.foto_kegiatan
+                    : `${API_URL}${
+                        item.foto_kegiatan.startsWith("/")
+                          ? item.foto_kegiatan
+                          : `/${item.foto_kegiatan}`
+                      }`
+                  : null;
+
                 return (
                   <article
                     className="kegiatan-pengumuman-card"
                     key={item.id}
                   >
-                    {item.foto_kegiatan ? (
+                    {fotoUrl ? (
                       <img
-                        src={`${API_URL}/uploads/${item.foto_kegiatan}`}
+                        src={fotoUrl}
                         alt={item.nama_kegiatan}
                         className="kegiatan-pengumuman-image"
+                        onError={(e) => {
+                          e.currentTarget.style.display = "none";
+                        }}
                       />
                     ) : (
                       <div className="kegiatan-pengumuman-no-image">
@@ -331,7 +347,7 @@ export default function Pengumuman() {
           )}
         </div>
 
-        {/* CEK HASIL SELEKSI */}
+        {/* POP-UP CEK HASIL SELEKSI */}
         {showChecker && adaPengumumanSeleksi && (
           <div className="cek-seleksi-wrapper">
             <div className="cek-seleksi-card">
@@ -344,86 +360,88 @@ export default function Pengumuman() {
                 Kembali ke Pengumuman
               </button>
 
-              <div className="cek-seleksi-heading">
+               <div className="cek-seleksi-heading">
                 <Search size={30} />
                 <h2>Cek Hasil Seleksi</h2>
                 <p>
-                  Masukkan nama lengkap dan nomor handphone
-                  yang digunakan saat pendaftaran.
+                  {hasil
+                  ? "Berikut informasi hasil seleksi"
+                  : "Masukkan nama lengkap dan nomor handphone yang digunakan saat pendaftaran."}
                 </p>
-              </div>
+              </div>                              
+{/* FORM BERUBAH MENJADI HASIL DI POP-UP YANG SAMA */}
+{hasil ? (
+  (() => {
+    const statusInfo = getStatusInfo(
+      hasil.status_seleksi
+    );
+    const StatusIcon = statusInfo.icon;
 
-              <form onSubmit={handleCekStatus}>
-                <div className="cek-seleksi-field">
-                  <label htmlFor="nama-pendaftar">
-                    Nama Lengkap
-                  </label>
-                  <input
-                    id="nama-pendaftar"
-                    type="text"
-                    placeholder="Masukkan nama lengkap"
-                    value={nama}
-                    onChange={(e) => setNama(e.target.value)}
-                    required
-                  />
-                </div>
-
-                <div className="cek-seleksi-field">
-                  <label htmlFor="nomor-hp">
-                    Nomor Handphone
-                  </label>
-                  <input
-                    id="nomor-hp"
-                    type="tel"
-                    placeholder="Contoh: 081234567890"
-                    value={noTelepon}
-                    onChange={(e) => setNoTelepon(e.target.value)}
-                    required
-                  />
-                </div>
-
-                {error && (
-                  <div className="cek-seleksi-error">
-                    {error}
-                  </div>
-                )}
-
-                <button
-                  type="submit"
-                  className="btn-cek-seleksi"
-                  disabled={checking}
-                >
-                  <Search size={18} />
-                  {checking ? "Memeriksa..." : "Periksa Hasil Seleksi"}
-                </button>
-              </form>
-
-              {hasil && (() => {
-                const statusInfo = getStatusInfo(
-                  hasil.status_seleksi
-                );
-                const StatusIcon = statusInfo.icon;
-
-                return (
-                  <div
-                    className={`hasil-seleksi-result ${statusInfo.className}`}
-                  >
-                    <StatusIcon size={42} />
-
-                    <h3>{statusInfo.label}</h3>
-
-                    <p className="hasil-seleksi-nama">
-                      {hasil.nama}
-                    </p>
-
-                    <p>{statusInfo.description}</p>
-                  </div>
-                );
-              })()}
-            </div>
-          </div>
-        )}
+    return (
+      <div
+        className={`hasil-seleksi-result ${statusInfo.className}`}
+      >
+        <StatusIcon size={48} />
+        <h3>{statusInfo.label}</h3>
+        <p className="hasil-seleksi-nama">
+          {hasil.nama}
+        </p>
+        <p>{statusInfo.description}</p>
       </div>
-    </section>
-  );
+    );
+  })()
+) : (
+  <form onSubmit={handleCekStatus}>
+    <div className="cek-seleksi-field">
+      <label htmlFor="nama-pendaftar">
+        Nama Lengkap
+      </label>
+      <input
+        id="nama-pendaftar"
+        type="text"
+        placeholder="Masukkan nama lengkap"
+        value={nama}
+        onChange={(e) => setNama(e.target.value)}
+        required
+      />
+    </div>
+
+    <div className="cek-seleksi-field">
+      <label htmlFor="nomor-hp">
+        Nomor Handphone
+      </label>
+      <input
+        id="nomor-hp"
+        type="tel"
+        placeholder="Contoh: 081234567890"
+        value={noTelepon}
+        onChange={(e) => setNoTelepon(e.target.value)}
+        required
+      />
+    </div>
+
+    {error && (
+      <div className="cek-seleksi-error">
+        {error}
+      </div>
+    )}
+
+    <button
+      type="submit"
+      className="btn-cek-seleksi"
+      disabled={checking}
+    >
+      <Search size={18} />
+      {checking
+        ? "Memeriksa..."
+        : "Periksa Hasil Seleksi"}
+    </button>
+  </form>
+)}
+</div>
+</div>
+)}
+</div>
+</section>
+);
 }
